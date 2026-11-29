@@ -67,10 +67,10 @@ in
 
   environment.systemPackages = with pkgs; [
     # main
-    hypridle # power management
-    hyprpaper # wallpaper manager
-    hyprlock # screen locker
-    waybar # task bar
+    hypridle
+    hyprpaper
+    hyprlock
+    waybar
 
     vicinae # application launcher
     kitty # terminal
@@ -79,25 +79,27 @@ in
     yazi # file manager
     yaziCd
     btop # monitor of resources
+    bat # cat replacement
+    fd # find replacement
 
 
     # management
-    bluetui # bluetooth tui manager
-    brightnessctl # screen brightness controller
-    playerctl # media controller (SUPER + space = pause/play)
-    mako # notification daemon (popups + do-not-disturb)
+    bluetui
+    brightnessctl
+    playerctl
+    mako
     libnotify
-    pwvucontrol # microphone manager
+    pwvucontrol
 
     # screenshots
-    hyprshot # screenshots
-    wl-clipboard # clipboard utilities
+    hyprshot
+    wl-clipboard
 
     # theme & style
-    fastfetch # fancy terminal info
-    cmatrix # matrix effect
+    fastfetch
+    cmatrix
 
-    wtype # type characters into focused window
-    jq # JSON processor (used by focus-or-launch and lid switch keybinds)
+    wtype
+    jq
   ];
 }

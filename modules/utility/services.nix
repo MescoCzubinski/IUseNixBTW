@@ -25,8 +25,10 @@
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
+    disabledPlugins = [ "hostname" ];
     settings = {
         General = {
+        Name = config.networking.hostName;
         Experimental = true;
         FastConnectable = true;
       };

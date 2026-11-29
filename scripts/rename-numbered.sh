@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# files-rename <dir>               rename files to <dir_name>_001.<ext>
-# files-rename <dir> --with_time   files starting with YYYYMMDD -> YYYY_MM_DD_<dir_name>_001.<ext>
+# rename-numbered <dir>               rename files to <dir_name>_001.<ext>
+# rename-numbered <dir> --with_time   files starting with YYYYMMDD -> YYYY_MM_DD_<dir_name>_001.<ext>
 
 if [ -z "$1" ]; then
     echo "Usage: $0 <directory> [--with_time]"

@@ -13,8 +13,8 @@
     "cd." = "cd ..";
     "cd.." = "cd ..";
 
-    "findd" = "find . -type d -name";
-    "findf" = "find . -type f -name";
+    "findd" = "fd -t d";
+    "findf" = "fd -t f";
 
     "img" = "chafa";
     "open" = "zen-beta";
@@ -44,8 +44,8 @@
   };
 
   environment.systemPackages = [
-    (pkgs.writeScriptBin "files-backup" (builtins.readFile ../../scripts/files-backup.sh))
-    (pkgs.writeScriptBin "games-backup" (builtins.readFile ../../scripts/games-backup.sh))
-    (pkgs.writeScriptBin "files-rename" (builtins.readFile ../../scripts/files-rename.sh))
+    (pkgs.writeScriptBin "backup-files" (builtins.readFile ../../scripts/backup-files.sh))
+    (pkgs.writeScriptBin "backup-games" (builtins.readFile ../../scripts/backup-games.sh))
+    (pkgs.writeScriptBin "rename-numbered" (builtins.readFile ../../scripts/rename-numbered.sh))
   ];
 }
