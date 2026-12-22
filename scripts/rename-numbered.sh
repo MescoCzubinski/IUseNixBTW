@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# files-rename <dir>               rename files to <dir_name>_001.<ext>
-# files-rename <dir> --with_time   files starting with YYYYMMDD -> YYYY_MM_DD_<dir_name>_001.<ext>
+# rename-numbered <dir>               rename files to <dir_name>_001.<ext>
+# rename-numbered <dir> --with_time   files starting with YYYYMMDD -> YYYY_MM_DD_<dir_name>_001.<ext>
 
 if [ -z "$1" ]; then
     echo "Usage: $0 <directory> [--with_time]"
@@ -20,11 +20,8 @@ prefix="${prefix,,}"
 
 cd "$dir" || exit 1
 
-count=0
-for file in *; do
-    [ -f "$file" ] || continue
-    count=$((count + 1))
-done
+mapfile -d '' files < <(find . -maxdepth 1 -type f ! -name '.*' -printf '%P\0' | sort -zV)
+count=${#files[@]}
 
 width=$((${#count} + 1))
 [ "$width" -lt 3 ] && width=3
@@ -33,9 +30,7 @@ tmp=".batch-rename.$$"
 olds=()
 news=()
 n=1
-for file in *; do
-    [ -f "$file" ] || continue
-
+for file in "${files[@]}"; do
     ext="${file##*.}"
 
     if [ "$use_time" -eq 1 ] && [[ "$file" =~ ^([0-9]{4})_?([0-9]{2})_?([0-9]{2}) ]]; then

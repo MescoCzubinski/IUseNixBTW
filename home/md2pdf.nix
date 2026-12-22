@@ -4,7 +4,7 @@ let
   res = ./dotfiles/md2pdf;
   md2pdf = pkgs.writeShellApplication {
     name = "md2pdf";
-    runtimeInputs = [ pkgs.pandoc pkgs.python3Packages.weasyprint ];
+    runtimeInputs = [ pkgs.pandoc pkgs.python3Packages.weasyprint pkgs.katex ];
     runtimeEnv = {
       KATEX_DIST = "${pkgs.katex}/lib/node_modules/katex/dist";
       FONTCONFIG_FILE = pkgs.makeFontsConf {
