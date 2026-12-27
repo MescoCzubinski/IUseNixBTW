@@ -12,7 +12,8 @@ in
     configType = "hyprlang";
 
     settings = {
-      monitor = map (m: "${m.output}, ${m.mode}, ${m.position}, ${m.scale}") monitors;
+      monitor = map (m: "${m.output}, ${m.mode}, ${m.position}, ${m.scale}") monitors
+        ++ [ ", preferred, auto, 1, mirror, eDP-1" ];
 
       workspace = map (m: "${toString m.workspace}, monitor:${m.output}, default:true")
         (builtins.filter (m: m ? workspace) monitors);

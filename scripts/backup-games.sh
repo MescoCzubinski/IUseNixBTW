@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# games-backup  mirror game save folders to the Backup disk
+# backup-games  mirror game save folders to the Backup disk
 
 set -e
 
